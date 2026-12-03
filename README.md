@@ -31,3 +31,15 @@ Made with ♥ by NG. Follow on [X](https://x.com/ng_exhales) and [LinkedIn](http
 ## License
 
 All extension features are free to use. No open-source code license has been granted by the author at this time.
+
+## Website and privacy policy
+
+The website source lives under [docs/](./docs/): `index.html`, `privacy.html`, `faq.html`, and `style.css`.
+
+To publish the website, set **Settings → Pages → Deploy from a branch → main → /docs → Save**. After GitHub Pages is enabled and deployment succeeds, the expected site addresses are:
+
+- Website: https://ng-exhales-tek.github.io/tab-nudge/
+- Privacy: https://ng-exhales-tek.github.io/tab-nudge/privacy.html
+- FAQ: https://ng-exhales-tek.github.io/tab-nudge/faq.html
+
+Do not enter these URLs in the Chrome Web Store until they load publicly without signing into GitHub.
