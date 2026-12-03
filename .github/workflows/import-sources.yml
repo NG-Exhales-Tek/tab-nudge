@@ -1,6 +1,9 @@
 name: Import extension sources
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - source-bundle.tar.xz.b64
 permissions:
   contents: write
 jobs:
@@ -8,10 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack source bundle
+      - name: Unpack verified source bundle
         run: |
+          set -euo pipefail
           base64 --decode source-bundle.tar.xz.b64 | tar -xJf -
           rm source-bundle.tar.xz.b64
+          node --check background.js
+          node --check popup.js
+          node --check content.js
+          node -e "const m=require('./manifest.json'); if(m.version!=='2.1.0') process.exit(1)"
       - name: Commit extracted sources
         run: |
           git config user.name 'github-actions[bot]'
