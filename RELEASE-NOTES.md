@@ -1,0 +1,8 @@
+# Tab Nudge 2.0 — development beta
+Upgrade in place, keeping the same unpacked folder and extension ID. Chrome 121+ required. Back up your existing extension folder first. Existing local reminders/settings are retained by the unchanged storage keys.
+
+Implemented: tab inbox, notes, categories, completion, edit, quick scheduling, recurring interval and until-done reminders, missed reminders retained in inbox, badge, side panel, context menu selection capture, current-window group reminders, basic event triggers, local phrase parsing, focus mode, weekly completion count, protected domains and group exclusions, review actions, redesigned light/dark UI and configurable overlay position/duration/compactness.
+
+Limitations: context menu is on webpage/selection, not native tab strip. Group capture is current window only. Phrase parser supports limited English patterns. Active-duration trigger is approximate; no continuous foreground-time accounting. Website trigger checks activation, not all navigation. No AI summaries, billing, cloud sync, bulk review actions, automatic close-and-reopen scheduling per reminder, or advanced charts. Existing global auto-open preference remains. No browser runtime testing or independent security audit performed. Broad HTTP(S) access is needed for in-page alerts; review this before store submission. Chrome must run for timely alerts. Desktop permissions and audio restrictions still apply. Do not distribute as a production release until runtime and security checks are completed.
+
+Security changes: local storage restricted to trusted extension contexts; sender checks on incoming messages; HTTP(S) URL filtering; text rendered using textContent; no added remote dependencies. These are hardening measures, not a complete audit.
